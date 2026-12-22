@@ -11,3 +11,5 @@ venv/
 data/output/
 tests/
 test.md
+en.subject.md
+.github

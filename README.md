@@ -37,7 +37,7 @@ Run with explicit paths (all three flags are optional):
 uv run python -m src \
   --functions_definition data/input/functions_definition.json \
   --input data/input/function_calling_tests.json \
-  --output data/output/function_calls.json
+  --output data/output/function_calling_results.json
 ```
 
 The first run downloads the model (~1.5 GB) into the Hugging Face cache.
@@ -185,7 +185,7 @@ Loading the model...
 [9/11] 'Replace all numbers in "Hello 34 I\'m 233 years old" with NUMBERS'
     -> fn_substitute_string_with_regex {"source_string": "Hello 34 I'm 233 years old", "regex": "\\d+", "replacement": "NUMBERS"} (1.2s)
 ...
-Wrote 11/11 calls to data/output/function_calls.json in 4.6s (model calls: 100, forced chunks: 32, mask cache hits/misses: 80/20).
+Wrote 11/11 calls to data/output/function_calling_results.json in 4.6s (model calls: 100, forced chunks: 32, mask cache hits/misses: 80/20).
 
 $ uv run python -m src --input missing.json
 Error: input file not found: missing.json

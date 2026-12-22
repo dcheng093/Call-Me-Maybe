@@ -16,7 +16,7 @@ from src.vocab import Vocabulary
 
 DEFAULT_FUNCTIONS = "data/input/functions_definition.json"
 DEFAULT_INPUT = "data/input/function_calling_tests.json"
-DEFAULT_OUTPUT = "data/output/function_calls.json"
+DEFAULT_OUTPUT = "data/output/function_calling_results.json"
 
 
 def fail(message: str) -> NoReturn:
@@ -71,6 +71,8 @@ def read_json(path: str, label: str) -> Any:
         fail(f"{label} is not UTF-8 text: {path}")
     except OSError as err:
         fail(f"cannot read {label} {path}: {err.strerror or err}")
+    except (ValueError, RecursionError) as err:
+        fail(f"{label} cannot be decoded ({path}): {err}")
 
 
 def describe_errors(err: ValidationError) -> str:
